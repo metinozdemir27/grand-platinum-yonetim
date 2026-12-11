@@ -172,6 +172,12 @@ with s4:
                 mp = {int(x["daire"]):x for x in kayitlar}
                 veri["kayitlar"] = [mp[i] if i in mp else {"daire":i,"ad":f"DAİRE {i} SAKİNİ","gecmis":0,"guncel":0} for i in range(1,int(yn)+1)]
                 veri_kaydet(veri); st.rerun()
+            if st.button("🗑️ Geçmiş Aylar Arşivini ve Hareketleri Temizle"):
+                veri["arsiv"] = {}; veri["hareketler"] = []; veri["devir_yedek"] = None
+                veri_kaydet(veri); st.warning("Arşiv ve hareket geçmişi temizlendi!"); st.rerun()
+            if st.button("🗑️ Geçmiş Aylar Arşivini ve Hareketleri Temizle"):
+                veri["arsiv"] = {}; veri["hareketler"] = []; veri["devir_yedek"] = None
+                veri_kaydet(veri); st.warning("Arşiv ve hareket geçmişi temizlendi!"); st.rerun()
             ydk = json.dumps({"aidat_sistemi":veri,"kasa_sistemi":veri["kasa"]}, ensure_ascii=False, indent=4)
             st.download_button("📥 Yedek İndir (.json)", ydk, "MOBIL_YEDEK.json", "application/json")
             up = st.file_uploader("Yedek Yükle (.json)", type=["json"])
